@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Módulos del Profesor</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container py-5 text-center">
+    <h2 class="text-primary mb-4">Módulos del Profesor</h2>
+    <div class="d-flex justify-content-center flex-wrap gap-3">
+      <a href="{{ url_for('gestion') }}" class="btn btn-outline-primary">Gestión de Cursos</a>
+      <a href="{{ url_for('perfil_profesor') }}" class="btn btn-outline-success">Perfil</a>
+      <a href="{{ url_for('visualizacion_profesor') }}" class="btn btn-outline-info">Visualizar Excusas</a>
+      <a href="{{ url_for('comentario') }}" class="btn btn-outline-secondary">Comentarios</a>
+    </div>
+    <div class="mt-4">
+      <a href="{{ url_for('cerrar_sesion') }}" class="btn btn-danger">Cerrar Sesión</a>
+    </div>
+  </div>
+</body>
+</html>

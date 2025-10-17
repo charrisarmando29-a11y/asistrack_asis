@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Página Principal - Profesor</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #e8f0f2, #ffffff);
+      overflow-x: hidden;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* Botón de menú */
+    #sidebarToggle {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      z-index: 1000;
+      background-color: #198754;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      font-size: 22px;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+    #sidebarToggle:hover {
+      background-color: #157347;
+      transform: scale(1.05);
+    }
+
+    /* Barra lateral */
+    #sidebar {
+      height: 100vh;
+      width: 260px;
+      position: fixed;
+      top: 0;
+      left: -260px;
+      background-color: #0d6efd;
+      transition: all 0.3s ease;
+      padding-top: 60px;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+      color: white;
+    }
+
+    #sidebar.active {
+      left: 0;
+    }
+
+    #sidebar h4 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    #sidebar a {
+      text-decoration: none;
+      color: white;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 10px 20px;
+      border-radius: 10px;
+      display: block;
+      width: 80%;
+      margin: 10px auto;
+      text-align: center;
+      transition: background 0.3s;
+    }
+
+    #sidebar a:hover {
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Contenido */
+    #content {
+      transition: margin-left 0.3s ease;
+      padding: 50px 20px;
+    }
+
+    #sidebar.active ~ #content {
+      margin-left: 260px;
+    }
+
+    .welcome-box {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 40px;
+      max-width: 700px;
+      margin: 100px auto;
+    }
+
+    .welcome-box h2 {
+      color: #0d6efd;
+      font-weight: 700;
+    }
+
+    .welcome-box p {
+      color: #333;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Botón menú -->
+  <button id="sidebarToggle">☰</button>
+
+  <!-- Barra lateral -->
+  <div id="sidebar">
+    <h4>Menú del Profesor</h4>
+    <a href="{{ url_for('perfil_profesor') }}">👤 Perfil</a>
+    <a href="{{ url_for('gestion') }}">📘 Gestión de Cursos</a>
+    <a href="{{ url_for('comentario') }}">💬 Comentarios</a>
+    <a href="{{ url_for('obtener_excusa') }}"> visualizar</a>
+    <a href="{{ url_for('cerrar_sesion') }}" style="background-color: #dc3545;">🚪 Cerrar Sesión</a>
+  </div>
+
+  <!-- Contenido -->
+  <div id="content">
+    <div class="welcome-box text-center">
+      <h2>Bienvenido, {{ nombre }}</h2>
+      <p>Selecciona una opción del menú lateral para gestionar tus clases, cursos o revisar comentarios.</p>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const toggleButton = document.getElementById("sidebarToggle");
+
+    toggleButton.addEventListener("click", () => {
+      sidebar.classList.toggle("active");
+    });
+  </script>
+</body>
+</html>

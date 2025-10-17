@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Asistencia</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f5;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2563eb;
+      margin: 30px 0;
+      font-weight: bold;
+    }
+
+    /* Contenedor principal */
+    .tabla-container {
+      width: 80%;
+      margin: auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th {
+      background-color: #cce0ff;
+      color: #333;
+      text-align: center;
+      padding: 12px;
+    }
+
+    td {
+      text-align: center;
+      padding: 10px;
+      vertical-align: middle;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .btn-save {
+      background-color: #16a34a;
+      color: white;
+      border-radius: 8px;
+      padding: 10px 20px;
+      border: none;
+      transition: background 0.3s ease;
+    }
+
+    .btn-save:hover {
+      background-color: #15803d;
+    }
+
+    .btn-secondary {
+      border-radius: 8px;
+      padding: 10px 20px;
+    }
+
+    input[type="radio"] {
+      transform: scale(1.2);
+    }
+
+    /* Agregar estudiante */
+    #formAgregarEstudiante {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    #nuevoNombre {
+      width: 50%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      padding: 8px 10px;
+    }
+
+    .btn-agregar {
+      background-color: #2563eb;
+      color: white;
+      border-radius: 8px;
+      border: none;
+      padding: 8px 14px;
+      transition: background 0.3s ease;
+    }
+
+    .btn-agregar:hover {
+      background-color: #1e40af;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container py-4">
+    <h2>Asistencia - Curso {{ curso_id }}</h2>
+
+    <!-- 🔹 FORMULARIO PARA AGREGAR NUEVO ESTUDIANTE -->
+    <form id="formAgregarEstudiante">
+      <input type="text" id="nuevoNombre" placeholder="Nombre del nuevo estudiante" required>
+      <button type="submit" class="btn-agregar">➕ Agregar</button>
+    </form>
+
+    <!-- 🔹 TABLA DE ASISTENCIA -->
+    <div class="tabla-container">
+      <form id="formAsistencia">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Estudiante</th>
+              <th>Presente</th>
+              <th>Ausente</th>
+              <th>Excusa</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for e in estudiantes %}
+            <tr>
+              <td>{{ e[1] }}</td>
+              <td><input type="radio" name="estado_{{ e[0] }}" value="presente"></td>
+              <td><input type="radio" name="estado_{{ e[0] }}" value="ausente"></td>
+              <td><input type="radio" name="estado_{{ e[0] }}" value="excusa"></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <div class="text-center mt-4">
+          <button type="submit" class="btn-save">Guardar Asistencia</button>
+          <a href="/modulo_profesor" class="btn btn-secondary">Volver</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // 🔸 GUARDAR ASISTENCIA
+    document.getElementById("formAsistencia").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const cursoId = {{ curso_id | tojson }};
+      const estados = {};
+
+      document.querySelectorAll("input[type=radio]:checked").forEach(radio => {
+        const estudianteId = radio.name.split("_")[1];
+        estados[estudianteId] = radio.value;
+      });
+
+      try {
+        const res = await fetch("/asistencia/guardar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ curso_id: cursoId, asistencia: estados })
+        });
+
+        const data = await res.json();
+        alert(data.mensaje || "✅ Asistencia guardada correctamente.");
+      } catch (err) {
+        alert("❌ Error al guardar la asistencia.");
+        console.error(err);
+      }
+    });
+
+    // 🔸 AGREGAR NUEVO ESTUDIANTE
+    document.getElementById("formAgregarEstudiante").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nombre = document.getElementById("nuevoNombre").value.trim();
+      const cursoId = {{ curso_id | tojson }};
+
+      if (!nombre) return alert("⚠️ Escribe un nombre antes de agregar.");
+
+      try {
+        const res = await fetch("/Asistrack/estudiantes/agregar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nombre: nombre, curso_id: cursoId })
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          alert("✅ Estudiante agregado correctamente.");
+          location.reload();
+        } else {
+          alert("❌ Error: " + (data.mensaje || "No se pudo agregar el estudiante."));
+        }
+      } catch (err) {
+        alert("⚠️ Error al conectar con el servidor.");
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>

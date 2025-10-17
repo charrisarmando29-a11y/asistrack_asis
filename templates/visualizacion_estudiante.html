@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Visualización de Asistencia</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f4f6f9; }
+    table { border-collapse: collapse; width: 70%; margin: 30px auto; box-shadow: 0 2px 10px rgba(0,0,0,0.1); background: #fff; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+    th { background-color: #0066ff; color: white; }
+    h2 { text-align: center; color: #333; margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <h2>Asistencia de los Estudiantes</h2>
+  <table>
+    <tr>
+      <th>Materia</th>
+      <th>Nombre</th>
+      <th>Estado</th>
+      <th>Fecha</th>
+    </tr>
+    {% for fila in asistencia %}
+    <tr>
+      <td>{{ fila[0] }}</td>  <!-- materia -->
+      <td>{{ fila[1] }}</td>  <!-- nombre estudiante -->
+      <td>{{ fila[2] }}</td>  <!-- estado -->
+      <td>{{ fila[3] }}</td>  <!-- fecha -->
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
